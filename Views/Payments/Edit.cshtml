@@ -1,0 +1,46 @@
+﻿@model GoshawOperationsManager.ViewModels.PaymentPageViewModel
+
+@{
+    ViewData["Title"] = "Edit Payment";
+}
+
+<h2 class="mb-4">Edit Payment Information</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="NewPayment.PaymentID" />
+
+        <h4 class="mb-3">Payment Details</h4>
+
+        <div class="mb-3">
+            <label asp-for="NewPayment.JobID" class="form-label">Job</label>
+        <select asp-for="NewPayment.JobID" asp-items="Model.Jobs" class="form-select">
+                <option value="">-- Select Job --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewPayment.ClientID" class="form-label">Client</label>
+        <select asp-for="NewPayment.ClientID" asp-items="Model.Clients" class="form-select">
+                <option value="">-- Select Client --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewPayment.AmountPaid" class="form-label">Amount Paid</label>
+        <input asp-for="NewPayment.AmountPaid" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewPayment.PaymentDate" class="form-label">Payment Date</label>
+        <input asp-for="NewPayment.PaymentDate" class="form-control" type="date" value="@Model.NewPayment.PaymentDate?.ToString("yyyy-MM-dd")" />
+        </div>
+
+    <div class="mb-3">
+        <label asp-for="NewPayment.PaymentMethod" class="form-label">Payment Method</label>
+        <input asp-for="NewPayment.PaymentMethod" class="form-control" />
+    </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+

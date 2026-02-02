@@ -1,0 +1,65 @@
+﻿@model GoshawOperationsManager_MVC.ViewModels.ServicePageViewModel
+
+<h2 class="mb-4">Service Management</h2>
+
+<form asp-action="Create" method="post" class="row g-3 mb-5">
+    <div class="col-md-4">
+        <label asp-for="NewService.ServiceName" class="form-label">Service Name</label>
+        <input asp-for="NewService.ServiceName" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="NewService.ServicePrice" class="form-label">Price</label>
+        <input asp-for="NewService.ServicePrice" class="form-control" type="number" step="0.01" />
+    </div>
+    <div class="col-md-4">
+        <label asp-for="NewService.ServiceDescription" class="form-label">Description</label>
+        <input asp-for="NewService.ServiceDescription" class="form-control" />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add Service</button>
+    </div>
+</form>
+
+<h3>Service List</h3>
+
+@if (!Model.Services.Any())
+{
+    <div class="alert alert-info">No services available.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Services)
+            {
+                <tr>
+                    <td>@s.ServiceName</td>
+                    <td>R @String.Format("{0:N2}", s.ServicePrice)</td>
+                    <td>@s.ServiceDescription</td>
+                    <td>
+						<a asp-action="Edit" asp-route-id="@s.ServiceID" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@s.ServiceID" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@* <partial name="_ValidationScriptsPartial" />
+<validation-summary class="text-danger" />
+
+<form asp-action="Create" method="post">
+    ...
+    <div class="text-danger">
+        @Html.ValidationSummary()
+    </div>
+    ...
+</form> *@

@@ -1,0 +1,47 @@
+﻿@model GoshawOperationsManager_MVC.Models.Inventory 
+
+
+@{
+    ViewData["Title"] = "Edit Inventory";
+}
+
+<h2>Edit Inventory</h2>
+
+<form asp-action="Edit" method="post" autocomplete="off">
+    <input type="hidden" asp-for="InventoryID" />
+
+    @* <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <partial name="_ValidationScriptsPartial" /> *@
+
+    <div class="mb-3">
+        <label asp-for="Item_Name" class="form-label"></label>
+        <input asp-for="Item_Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Category" class="form-label"></label>
+        <input asp-for="Category" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Supplier" class="form-label"></label>
+        <input asp-for="Supplier" class="form-control" />
+    </div>
+	 <div class="mb-3">
+        <label asp-for="CostPrice" class="form-label"></label>
+        <input asp-for="CostPrice" class="form-control" type="number" step="0.01"/>
+    </div> 
+     <div class="mb-3">
+        <label asp-for="SellingPrice" class="form-label"></label>
+        <input asp-for="SellingPrice" class="form-control" type="number" step="0.01"/>
+	</div> 
+	<div class="mb-3">
+        <label asp-for="Date_Added" class="form-label"></label>
+        <input asp-for="Date_Added" class="form-control" type="date" value="@Model.Date_Added?.ToString("yyyy-MM-dd")" />
+	</div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

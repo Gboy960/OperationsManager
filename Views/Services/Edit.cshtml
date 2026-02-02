@@ -1,0 +1,27 @@
+﻿@model GoshawOperationsManager.Models.Service
+
+@{
+    ViewData["Title"] = "Edit Service";
+}
+
+<h2>Edit Services</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="ServiceID" />
+
+    <div class="mb-3">
+        <label asp-for="ServiceName" class="form-label"></label>
+        <input asp-for="ServiceName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="ServicePrice" class="form-label"></label>
+        <input asp-for="ServicePrice" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="ServiceDescription" class="form-label"></label>
+        <input asp-for="ServiceDescription" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

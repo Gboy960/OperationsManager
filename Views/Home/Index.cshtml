@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4 fw-bold">Dashboard</h1>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Clients</h5>
+                <h2>@ViewBag.TotalClients</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Jobs</h5>
+                <h2>@ViewBag.TotalJobs</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning shadow">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Revenue</h5>
+                <h2>R @String.Format("{0:N2}", ViewBag.TotalRevenue)</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h4 class="mb-3">Quick Actions</h4>
+
+<div class="d-flex flex-wrap gap-3">
+    <a class="btn btn-outline-primary" href="/Clients">Manage Clients</a>
+    <a class="btn btn-outline-success" href="/Inventory">Manage Inventory</a>
+    <a class="btn btn-outline-secondary disabled" href="#">View Reports</a>
+</div>

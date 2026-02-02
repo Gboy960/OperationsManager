@@ -1,0 +1,68 @@
+﻿@model GoshawOperationsManager_MVC.ViewModel.ClientPageViewModel 
+<h2 class="mb-4">Add Client</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Create" method="post" class="row g-3 mb-5">
+    <div class="col-md-6">
+        <label asp-for="NewClient.Full_Name" class="form-label">Full Name</label>
+        <input asp-for="NewClient.Full_Name" placeholder="Full Name" class="form-control" required />
+    </div>
+    <div class="col-md-6">
+        <label asp-for="NewClient.Phone" class="form-label">Phone</label>
+        <input asp-for="NewClient.Phone" placeholder="Phone" class="form-control" type="number" required />
+    </div>
+    <div class="col-md-6">
+        <label asp-for="NewClient.email" class="form-label">Email</label>
+        <input asp-for="NewClient.email" placeholder="Email" class="form-control" type="email" required />
+    </div>  
+    <div class="col-md-6">
+        <label asp-for="NewClient.address" class="form-label">Address</label>
+        <input asp-for="NewClient.address" placeholder="Address" class="form-control" required />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add Client</button>
+    </div>
+</form>
+
+<hr />
+
+<h2 class="mb-3">Clients List</h2>
+
+@if (Model.Clients.Count == 0)
+{
+    <div class="alert alert-info"><p>No clients found.</p></div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var client in Model.Clients)
+            {
+                <tr>
+                    <td>@client.Full_Name</td>
+                    <td>@client.Phone</td>
+                    <td>@client.email</td>
+                    <td>@client.address</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@client.ClientID" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@client.ClientID" class="btn btn-sm btn-danger">Delete</a>
+                       
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

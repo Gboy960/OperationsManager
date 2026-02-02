@@ -1,0 +1,51 @@
+﻿@model GoshawOperationsManager_MVC.ViewModels.JobPageViewModel
+
+@{
+    ViewData["Title"] = "Edit Job";
+}
+
+<h2 class="mb-4">Edit Job Information</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="NewJob.JobID" />
+
+        <h4 class="mb-3">Job Details</h4>
+
+        <div class="mb-3">
+            <label asp-for="NewJob.ClientID" class="form-label">Client</label>
+        <select asp-for="NewJob.ClientID" asp-items="Model.Clients" class="form-select">
+                <option value="">-- Select Client --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewJob.ServiceID" class="form-label">Service</label>
+        <select asp-for="NewJob.ServiceID" asp-items="Model.Services" class="form-select">
+                <option value="">-- Select Service --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewJob.DateScheduled" class="form-label">Date Scheduled</label>
+        <input asp-for="NewJob.DateScheduled" class="form-control" type="date" value="@Model.NewJob.DateScheduled.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewJob.DateCompleted" class="form-label">Date Completed</label>
+        <input asp-for="NewJob.DateCompleted" class="form-control" type="date" value="@Model.NewJob.DateCompleted?.ToString("yyyy-MM-dd")" />
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewJob.JobStatus" class="form-label">Job Status</label>
+        <input asp-for="NewJob.JobStatus" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+        <label asp-for="NewJob.Jobnotes" class="form-label">Job Notes</label>
+        <input asp-for="NewJob.Jobnotes" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+

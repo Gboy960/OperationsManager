@@ -1,0 +1,85 @@
+﻿@model GoshawOperationsManager_MVC.ViewModels.JobPageViewModel
+
+<h2 class="mb-4">Job Scheduling</h2>
+
+<form asp-action="Create" method="post" class="row g-3 mb-5">
+    <div class="col-md-4">
+        <label class="form-label">Client</label>
+        <select asp-for="NewJob.ClientID" asp-items="Model.Clients" class="form-select">
+            <option value="">-- Select Client --</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Service</label>
+        <select asp-for="NewJob.ServiceID" asp-items="Model.Services" class="form-select">
+            <option value="">-- Select Service --</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Date Scheduled</label>
+        <input asp-for="NewJob.DateScheduled" type="date" class="form-control" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Job Status</label>
+        <input asp-for="NewJob.JobStatus" class="form-control" />
+    </div>
+    <div class="col-md-8">
+        <label class="form-label">Notes</label>
+        <input asp-for="NewJob.Jobnotes" class="form-control" />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add Job</button>
+    </div>
+</form>
+
+<h3>Jobs List</h3>
+
+@if (!Model.Jobs.Any())
+{
+    <div class="alert alert-info">No jobs scheduled.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Date Scheduled</th>
+                <th>Date Completed</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var job in Model.Jobs)
+            {
+                <tr>
+                    <td>@job.Client?.Full_Name</td>
+                    <td>@job.Service?.ServiceName</td>
+                    <td>@job.DateScheduled.ToShortDateString()</td>
+                    <td>@job.DateCompleted?.ToShortDateString()</td>
+                    <td>@job.JobStatus</td>
+                    <td>@job.Jobnotes</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@job.JobID" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@job.JobID" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@* <partial name="_ValidationScriptsPartial" />
+<validation-summary class="text-danger" />
+
+<form asp-action="Create" method="post">
+    ...
+    <div class="text-danger">
+        @Html.ValidationSummary()
+    </div>
+    ...
+</form> *@
+

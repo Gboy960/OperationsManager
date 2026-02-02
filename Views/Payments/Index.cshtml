@@ -1,0 +1,71 @@
+﻿@model GoshawOperationsManager.ViewModels.PaymentPageViewModel
+
+<h2 class="mb-4">Payments</h2>
+
+<form asp-action="Create" method="post" class="row g-3 mb-5" autocomplete="off">
+    <partial name="_ValidationScriptsPartial" />
+    <div class="text-danger">
+        @Html.ValidationSummary()
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Client</label>
+        <select asp-for="NewPayment.ClientID" asp-items="Model.Clients" class="form-select"></select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Job</label>
+        <select asp-for="NewPayment.JobID" asp-items="Model.Jobs" class="form-select"></select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Amount Paid</label>
+        <input asp-for="NewPayment.AmountPaid" type="number" step="0.01" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Payment Date</label>
+        <input asp-for="NewPayment.PaymentDate" type="date" class="form-control" />
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Payment Method</label>
+        <input asp-for="NewPayment.PaymentMethod" class="form-control" />
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Add Payment</button>
+    </div>
+</form>
+
+<h3>Payments List</h3>
+
+@if (!Model.Payments.Any())
+{
+    <div class="alert alert-info">No payments found.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Client</th>
+                <th>Job</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Method</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Payments)
+            {
+                <tr>
+                    <td>@p.Client?.Full_Name</td>
+                    <td>Job #@p.JobID</td>
+                    <td>R @String.Format("{0:N2}", p.AmountPaid)</td>
+                    <td>@p.PaymentDate</td>
+                    <td>@p.PaymentMethod</td>
+                    <td>
+						<a asp-action="Edit" asp-route-id="@p.PaymentID" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@p.PaymentID" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
